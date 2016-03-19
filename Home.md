@@ -1,3 +1,4 @@
+# Command Routing
 
 Command Routing can be used to route HTTP requests pipelines of command handlers. By contrast, the standard MVC 6 routing mechanism routes requests to action methods that you defined on MVC Controller classes.
 
