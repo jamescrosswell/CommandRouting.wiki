@@ -20,4 +20,4 @@ app.UseRouter(routeBuilder.Build());
 
 That code snippet configures a route that maps all requests matching `"hello/{name:alpha}"` to a route handler which will create an instance  `SayHelloRequest` from the HTTP request and then dispatch that *Command/Request* to a  *Command Pipeline* consisting of two *Command Handlers* (`IgnoreBob`, `SayHello`).
 
-That's quite a mouthful... so take a look at the [Getting Started](https://github.com/jamescrosswell/CommandRouting/wiki)  documentation if you want to learn more about *Commands*, *Requests* and *Command Handlers*.
+That's quite a mouthful... so take a look at the [Getting Started](./Getting-Started)  documentation if you want to learn more about *Commands*, *Requests* and *Command Handlers*.
