@@ -1,5 +1,3 @@
-# Getting Started
-
 Here we demonstrate the process of installing and configuring CommandRouting in an shinny new ASP.NET Core web application.
 
 ## TODO
