@@ -1,6 +1,6 @@
 # Command Routing
 
-Command Routing can be used to route HTTP requests pipelines of command handlers. By contrast, the standard MVC 6 routing mechanism routes requests to action methods that you defined on MVC Controller classes.
+Command Routing can be used to route HTTP requests to pipelines of command handlers. By contrast, the standard MVC 6 routing mechanism routes requests to action methods that you defined on MVC Controller classes.
 
 ## How does it look?
 
@@ -11,16 +11,14 @@ RouteBuilder routeBuilder = new RouteBuilder {ServiceProvider = app.ApplicationS
 
 CommandRouteBuilder commandRoutes = new CommandRouteBuilder(routeBuilder);
 commandRoutes
-    .Route("hello/{name:alpha}")
+    .Get("hello/{name:alpha}")
     .As<SayHelloRequest>()
-    .To<IgnoreBob, SayHello>();
+    .RoutesTo<IgnoreBob, SayHello>();
 
 app.UseRouter(routeBuilder.Build());
 ```
 
-That code snippet configures a route that maps all requests matching `"hello/{name:alpha}"` to a route handler which will create an instance  `SayHelloRequest` from the HTTP request and then dispatch that *Command/Request* to a  *Command Pipeline* consisting of two *Command Handlers* (`IgnoreBob`, `SayHello`).
-
-That's quite a mouthful... so take a look at the [Getting Started](./Getting-Started)  documentation if you want to learn more about *Commands*, *Requests* and *Command Handlers*.
+That code snippet configures a route that maps all requests matching `"hello/{name:alpha}"` to a route handler which will create an instance of `SayHelloRequest` from the HTTP request and then dispatch that *Request* to a  *Command Pipeline* consisting of two *Command Handlers*: `IgnoreBob` and `SayHello`.
 
 ## But why?
 
@@ -64,9 +62,8 @@ Now consider how you would test the `Delete` method on this controller, which si
 1. `IAuthenticator`
 2. `IUserSession`
 
-But wait a moment... the `Delete` action method doesn't use `IAuthenticator`! Why should we need to supply an `IAuthenticator` in order to test the sign out functionality?
+But wait a moment... the `Delete` action method doesn't use `IAuthenticator`. Why should we need to supply an `IAuthenticator` in order to test the sign out functionality?
 
-This is clearly a violation of the [Interface Segregation Principle](https://en.wikipedia.org/wiki/Interface_segregation_principle)... and that's just with two methods - it gets worse as you add more action methods to your controllers :disappointed:.
+This is clearly a violation of the [Interface Segregation Principle](https://en.wikipedia.org/wiki/Interface_segregation_principle)... and that's just with two methods - it gets worse as you add more action methods to your controllers!
 
 Using Command Routing, each route has it's own separate command pipeline and so you only need to provide the dependencies that are absolutely necessary to execute the specific command or request that you're dealing with - commands don't come with extra baggage.
-
