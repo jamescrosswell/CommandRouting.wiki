@@ -35,13 +35,13 @@ public class SignInController : ApiController
 }
 ```
 
-Now consider how you would test the `Delete` method on this controller, which signs the user out. In order to test this method we need to create a `SignInController` that has two dependencies, which we provide explicitly via constructor injection:
+Now consider how you would test the `Delete` method on this controller, which signs the user out. In order to test this method we first need to create a `SignInController` with two dependencies:
 
 1. `IAuthenticator`
 2. `IUserSession`
 
-But wait a moment... the `Delete` action method doesn't use `IAuthenticator`. Why should we need to supply an `IAuthenticator` in order to test the sign out functionality?
+This is weird. The `Delete` method doesn't actually use `IAuthenticator` however we have to supply this because the `Post` method does need it. This is clearly a violation of the [Interface Segregation Principle](https://en.wikipedia.org/wiki/Interface_segregation_principle).
 
-This is clearly a violation of the [Interface Segregation Principle](https://en.wikipedia.org/wiki/Interface_segregation_principle)... and that's just with two methods - it gets worse as you add more action methods to your controllers!
+It would be possible to work around this by specifying the dependencies as properties rather than constructor arguments, but then our dependencies are no longer explicit - you have to actually look at the code to know which methods require what and therefore what dependencies you need to supply in order to call any particular method... so goodbye code encapsulation.
 
-Using Command Routing, each route has it's own separate command pipeline and so you only need to provide the dependencies that are absolutely necessary to execute the specific command or request that you're dealing with - commands don't come with extra baggage.
+Using Command Routing however, each route has it's own separate command pipeline and so you only need to provide the dependencies that are absolutely necessary to execute the specific command or request that you're dealing with - commands don't come with extra baggage.
