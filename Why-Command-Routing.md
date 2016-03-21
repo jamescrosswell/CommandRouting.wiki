@@ -1,8 +1,6 @@
 # Why Command Routing?
 
-Using MVC and WebApi, requests get mapped to action methods on controller classes. Those controllers can have multiple action methods (indeed they usually do) and those methods can accept an arbitrary number of parameters. There are a few things I don't like about this. The main one however is that it violates the Interface Segregation Principle.
-
-### Interface Segregation
+Using MVC and WebApi, requests get mapped to action methods on controller classes. Those controllers can have multiple action methods (indeed they usually do) and those methods can accept an arbitrary number of parameters.
 
 For example, consider the following controller:
 
@@ -40,8 +38,8 @@ Now consider how you would test the `Delete` method on this controller, which si
 1. `IAuthenticator`
 2. `IUserSession`
 
-This is weird. The `Delete` method doesn't actually use `IAuthenticator` however we have to supply this because the `Post` method does need it. This is clearly a violation of the [Interface Segregation Principle](https://en.wikipedia.org/wiki/Interface_segregation_principle).
+This is weird. The `Delete` method doesn't actually use `IAuthenticator` however we have to supply this because the `Post` method does need it.
 
-It would be possible to work around this by specifying the dependencies as properties rather than constructor arguments, but then our dependencies are no longer explicit - you have to actually look at the code to know which methods require what and therefore what dependencies you need to supply in order to call any particular method... so goodbye code encapsulation.
+It would be possible to work around this by specifying the dependencies as properties rather than constructor arguments, but then our dependencies are no longer explicit - you have to actually look at the code to know which methods require what and therefore what dependencies you need to supply in order to call any particular method.
 
-Using Command Routing however, each route has it's own separate command pipeline and so you only need to provide the dependencies that are absolutely necessary to execute the specific command or request that you're dealing with - commands don't come with extra baggage.
+Using Command Routing however, each route has it's own separate command pipeline and so you only need to provide the dependencies that are absolutely necessary to execute the specific command or request that you're dealing with and those dependencies are explicit. Commands don't come with extra baggage.
