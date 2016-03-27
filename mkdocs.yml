@@ -5,10 +5,10 @@ pages:
 - Getting Started: getting-started.md
 - Why Command Routing?: why.md
 - Concepts:
-    - Commands: Concepts/commands.md
-    - Command Handlers: Concepts/command-handlers.md
-    - Command Routes: Concepts/command-routes.md
-    - Command Sets: Concepts/command-sets.md
-    - Request Activation: Concepts/request-activation.md
+    - Commands: concepts/commands.md
+    - Command Handlers: concepts/command-handlers.md
+    - Command Routes: concepts/command-routes.md
+    - Command Sets: concepts/command-sets.md
+    - Request Activation: concepts/request-activation.md
 theme: readthedocs
 docs_dir: .
