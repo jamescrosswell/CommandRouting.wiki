@@ -1,5 +1,3 @@
-# Why Command Routing?
-
 Using MVC and WebApi, requests get mapped to action methods on controller classes. Those controllers can have multiple action methods (indeed they usually do) and those methods can accept an arbitrary number of parameters.
 
 For example, consider the following controller:

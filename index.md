@@ -1,30 +1,29 @@
-# Command Routing
+# Overview
 
 Command Routing can be used to route HTTP requests to pipelines of command handlers. By contrast, the standard MVC 6 routing mechanism routes requests to action methods that you defined on MVC Controller classes.
 
 Here's an example from the Sample project:
 
 ```csharp
-RouteBuilder routeBuilder = new RouteBuilder {ServiceProvider = app.ApplicationServices};
+var routeBuilder = new CommandRouteBuilder(app.ApplicationServices);
 
-CommandRouteBuilder commandRoutes = new CommandRouteBuilder(routeBuilder);
-commandRoutes
+routeBuilder
     .Get("hello/{name:alpha}")
     .As<SayHelloRequest>()
     .RoutesTo<IgnoreBob, SayHello>();
 
 app.UseRouter(routeBuilder.Build());
+
 ```
 
 So what's going on in that example?
 
-## 1. The Route
+## The Route
 
-Firstly, we create a plain old MVC 6 route builder. Then we pass the same into our `CommandRouteBuilder`
+Firstly, we create an instance of `CommandRouteBuilder`:
 
 ```csharp
-RouteBuilder routeBuilder = new RouteBuilder {ServiceProvider = app.ApplicationServices};
-CommandRouteBuilder commandRoutes = new CommandRouteBuilder(routeBuilder);
+var routeBuilder = new CommandRouteBuilder(app.ApplicationServices);
 
 ```
 
@@ -36,7 +35,7 @@ Then we create a route that will listen for HTTP GET requests on any route match
 
 This example uses GET, but all the other HTTP verbs are also supported of course.
 
-## 2. The Command
+## The Command
 
 The next line tells Command Routing to interpret all incoming requests as a `SayHelloRequest` command:
 
@@ -46,7 +45,7 @@ The next line tells Command Routing to interpret all incoming requests as a `Say
 
 `SayHelloRequest` can be any [POCO](https://en.wikipedia.org/wiki/Plain_Old_CLR_Object) with a parameterless constructor. Command Routing will [instantiate the  command](./Request-Activation) automatically from the HTTP Request.
 
-## 3. The Command Pipeline
+## The Command Pipeline
 
 Finally, the last line tells Command Routing to send all commands that it receives on the route to a *Command Pipeline*.
 

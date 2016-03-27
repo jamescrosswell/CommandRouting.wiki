@@ -1,4 +1,4 @@
-# Request Activation
+# Overview
 
 The first thing Command Routing does when it processes a request is to create a strongly typed *Request Model*. It does this by:
 
