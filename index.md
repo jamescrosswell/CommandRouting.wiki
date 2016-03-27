@@ -43,7 +43,7 @@ The next line tells Command Routing to interpret all incoming requests as a `Say
     .As<SayHelloRequest>()
 ```
 
-`SayHelloRequest` can be any [POCO](https://en.wikipedia.org/wiki/Plain_Old_CLR_Object) with a parameterless constructor. Command Routing will [instantiate the  command](./Request-Activation) automatically from the HTTP Request.
+`SayHelloRequest` can be any [POCO](https://en.wikipedia.org/wiki/Plain_Old_CLR_Object) with a parameterless constructor. Command Routing will [instantiate the  command](./concepts/request-activation) automatically from the HTTP Request.
 
 ## The Command Pipeline
 
