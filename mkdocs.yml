@@ -2,13 +2,12 @@ site_name: Command Routing
 repo_url: https://github.com/jamescrosswell/CommandRouting
 pages:
 - Intro: index.md
+- Why Command Routing?: why-command-routing.md
 - Getting Started: getting-started.md
-- Why Command Routing?: why.md
 - Concepts:
-    - Commands: concepts/commands.md
-    - Command Handlers: concepts/command-handlers.md
-    - Command Routes: concepts/command-routes.md
-    - Command Sets: concepts/command-sets.md
+    - Request Messages: concepts/requests.md
     - Request Activation: concepts/request-activation.md
+    - Request Handlers: concepts/request-handlers.md
+    - Route Sets: concepts/route-sets.md
 theme: readthedocs
 docs_dir: .

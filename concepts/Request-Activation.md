@@ -23,7 +23,7 @@ POST /widget/15 HTTP/1.1
 }
 ```
 
-Finally, we have a command route "POST /widget/{id}" that maps to a set of command handlers for `UpdateWidgetRequest`, Command Routing will create the following instance of `UpdateWidgetRequest`:
+Finally, we have a command route "POST /widget/{id}" that maps to a set of request handlers for `UpdateWidgetRequest`, Command Routing will create the following instance of `UpdateWidgetRequest`:
 
 ```csharp
 var requestModel = new UpdateWidgetRequest {
@@ -35,4 +35,40 @@ It's a bit more complicated than that, since Command Routing won't actually use 
 
 ## Setting nested properties from route values
 
-TODO
+Note that you can also set nested properties of your request handlers by using dot notation in your routing templates. For example:
+
+```csharp
+class Child
+{
+    public string Name { get; set; }
+    public Parent Dad { get; set; } = new Parent();
+}
+
+class Parent
+{
+    public string Name { get; set; }
+}
+
+public class Startup
+{
+        public void Configure(IApplicationBuilder app)
+        {
+            var commandRoutes = new CommandRouteBuilder(app.ApplicationServices);
+
+            commandRoutes
+                .Post("{name:alpha}/{dad.name:alpha}/your/father")
+                .As<Child>()
+                .RoutesTo<WhosYourDaddy>();
+
+            // other stuff
+        }
+
+        // other stuff
+}
+```
+
+And you could activate that route with a request like this:
+
+```bash
+POST /luke/im/your/father HTTP/1.1
+```

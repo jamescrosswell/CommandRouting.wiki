@@ -1,6 +1,6 @@
 # Overview
 
-Command Routing can be used to route HTTP requests to pipelines of command handlers. By contrast, the standard MVC 6 routing mechanism routes requests to action methods that you defined on MVC Controller classes.
+Command Routing can be used to route HTTP requests to pipelines of request handlers. By contrast, the standard MVC 6 routing mechanism routes requests to action methods that you define on MVC Controller classes.
 
 Here's an example from the Sample project:
 
@@ -35,24 +35,24 @@ Then we create a route that will listen for HTTP GET requests on any route match
 
 This example uses GET, but all the other HTTP verbs are also supported of course.
 
-## The Command
+## The Request Message
 
-The next line tells Command Routing to interpret all incoming requests as a `SayHelloRequest` command:
+The next line tells Command Routing to interpret all incoming requests as being of type `SayHelloRequest`:
 
 ```csharp
     .As<SayHelloRequest>()
 ```
 
-`SayHelloRequest` can be any [POCO](https://en.wikipedia.org/wiki/Plain_Old_CLR_Object) with a parameterless constructor. Command Routing will [instantiate the  command](./concepts/request-activation) automatically from the HTTP Request.
+`SayHelloRequest` can be any [POCO](https://en.wikipedia.org/wiki/Plain_Old_CLR_Object) with a parameterless constructor. Command Routing will [create an instance](./concepts/request-activation) of `SayHelloRequest` automatically from the HTTP Request... so it's basically a strongly typed interpretation of the HTTP Request.
 
-## The Command Pipeline
+## The Request Pipeline
 
-Finally, the last line tells Command Routing to send all commands that it receives on the route to a *Command Pipeline*.
+Finally, the last line tells Command Routing to send all requests that it receives on the route to a *Request Pipeline*.
 
 ```csharp
     .RoutesTo<IgnoreBob, SayHello>();
 ```
 
-A command pipeline is an ordered series of *Command Handlers* capable of handling the same *Request* type. In this case our pipeline consists of two command handlers: `IgnoreBob` and `SayHello`, both of which can handle `SayHelloRequest` commands.
+A request pipeline is an ordered series of [Request Handlers](./concepts/request-handlers) capable of handling the same [Request](./concepts/requests) type. In this case our pipeline consists of two handlers: `IgnoreBob` and `SayHello`, both of which can handle `SayHelloRequest` messages.
 
-When handling the route, Command Routing passes the command request to each of the handlers in the pipeline until one of them indicates that it has handled the command. At that point, Command Routing exits the pipeline and prepares an appropriate HTTP Response.
+When handling the route, Command Routing passes the request message to each of the handlers in the pipeline until one of them indicates that it has handled the request. At that point, Command Routing exits the pipeline and prepares an appropriate HTTP Response.

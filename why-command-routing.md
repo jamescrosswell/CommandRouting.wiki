@@ -40,4 +40,4 @@ This is weird. The `Delete` method doesn't actually use `IAuthenticator` however
 
 It would be possible to work around this by specifying the dependencies as properties rather than constructor arguments, but then our dependencies are no longer explicit - you have to actually look at the code to know which methods require what and therefore what dependencies you need to supply in order to call any particular method.
 
-Using Command Routing however, each route has it's own separate command pipeline and so you only need to provide the dependencies that are absolutely necessary to execute the specific command or request that you're dealing with and those dependencies are explicit. Commands don't come with extra baggage.
+Using Command Routing however, each route has it's own separate request pipeline and so you only need to provide the dependencies that are absolutely necessary to handle the specific command or query that you're dealing with and those dependencies are explicit. Command Routes don't come with extra baggage.
